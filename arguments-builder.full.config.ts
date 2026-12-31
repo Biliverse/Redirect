@@ -1,10 +1,9 @@
-import { type ArgumentItem, defineConfig } from "@iringo/arguments-builder";
+import { type ArgumentItem, defineConfig } from "@nsnanocat/arguments-builder";
 
 export const output = {
 	surge: {
 		path: "./dist/BiliBili.Redirect.sgmodule",
 		transformEgern: {
-			enable: true,
 			path: "./dist/BiliBili.Redirect.yaml",
 		},
 	},
@@ -17,11 +16,7 @@ export const output = {
 			template: "./template/stash.handlebars",
 		},
 	],
-	dts: {
-		isExported: true,
-		path: "./src/types.d.ts",
-	},
-	boxjsSettings: {
+	boxjs: {
 		path: "./template/boxjs.settings.json",
 		scope: "@Biliverse.Redirect.Settings",
 	},
@@ -257,7 +252,7 @@ export const args: ArgumentItem[] = [
 		name: "[储存] 配置类型",
 		defaultValue: "Argument",
 		type: "string",
-		exclude: ["boxjs"],
+		exclude: ["boxjs", "preferences"],
 		options: [
 			{ key: "Argument", label: "优先使用来自 $argument 的配置，$argument 不包含的设置项由 PersistentStore (BoxJs) 提供" },
 			{ key: "PersistentStore", label: "只使用 PersistentStore (BoxJs) 提供的配置" },
@@ -284,4 +279,4 @@ export const args: ArgumentItem[] = [
 
 export const argsFull: ArgumentItem[] = [...args];
 
-export default defineConfig({ output, args: argsFull });
+export default defineConfig({ output: { boxjs: output.boxjs, dts: { isExported: true, path: "./src/types.d.ts" } }, args: argsFull });
